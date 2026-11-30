@@ -1,0 +1,17 @@
+import pandas as pd
+df = pd.read_csv("weather.csv")
+import matplotlib.pyplot as plt
+print(df["Temperature"].mean(), df["Temperature"].max(), df["Temperature"].min())
+print("Hottest day:", df.loc[df["Temperature"].idxmax(), "Date"])
+plt.plot(df["Date"], df["Temperature"], marker="o")
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
+plt.figure()
+plt.hist(df["Temperature"], bins=5, edgecolor="black")
+plt.show()
+plt.figure()
+plt.scatter(df["Humidity"], df["Temperature"])
+plt.xlabel("Humidity")
+plt.ylabel("Temperature")
+plt.show()
